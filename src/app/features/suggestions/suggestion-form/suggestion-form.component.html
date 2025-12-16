@@ -5,12 +5,12 @@
     <div class="field">
       <label for="title">Titre</label>
       <input id="title" type="text" formControlName="title" placeholder="Titre" />
-      <div class="error" *ngIf="f.title.touched && f.title.invalid">
-        <span *ngIf="f.title.errors?.['required']">Le titre est requis.</span>
-        <span *ngIf="f.title.errors?.['minlength']">
+      <div class="error" *ngIf="f['title'].touched && f['title'].invalid">
+        <span *ngIf="f['title'].errors?.['required']">Le titre est requis.</span>
+        <span *ngIf="f['title'].errors?.['minlength']">
           Minimum 5 caractères.
         </span>
-        <span *ngIf="f.title.errors?.['pattern']">
+        <span *ngIf="f['title'].errors?.['pattern']">
           Doit commencer par une majuscule et contenir uniquement des lettres.
         </span>
       </div>
@@ -24,11 +24,11 @@
         formControlName="description"
         placeholder="Décrivez votre suggestion"
       ></textarea>
-      <div class="error" *ngIf="f.description.touched && f.description.invalid">
-        <span *ngIf="f.description.errors?.['required']">
+      <div class="error" *ngIf="f['description'].touched && f['description'].invalid">
+        <span *ngIf="f['description'].errors?.['required']">
           La description est requise.
         </span>
-        <span *ngIf="f.description.errors?.['minlength']">
+        <span *ngIf="f['description'].errors?.['minlength']">
           Minimum 30 caractères.
         </span>
       </div>
@@ -40,8 +40,8 @@
         <option value="">-- Choisir une catégorie --</option>
         <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
       </select>
-      <div class="error" *ngIf="f.category.touched && f.category.invalid">
-        <span *ngIf="f.category.errors?.['required']">
+      <div class="error" *ngIf="f['category'].touched && f['category'].invalid">
+        <span *ngIf="f['category'].errors?.['required']">
           La catégorie est requise.
         </span>
       </div>
